@@ -1,0 +1,24 @@
+/* 관리 페이지 전용 */
+.adm-title { color: var(--ink-3); font-weight: 600; }
+.adm { max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px) 64px; display: flex; flex-direction: column; gap: 20px; }
+.adm-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-l); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.adm-card h1 { font: 700 26px var(--font-serif); }
+.adm-card h2 { font-size: 20px; }
+.adm-help { color: var(--ink-2); }
+.adm-load { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.adm-url { display: flex; gap: 8px; flex: 1 1 380px; }
+.adm-url input { flex: 1; padding: 0 14px; min-height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); }
+.adm-status { font-weight: 600; color: var(--ink-2); min-height: 1.6em; }
+.adm-status.is-error { color: var(--berry); }
+.adm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.adm-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.adm-tools .search { flex: 0 1 320px; }
+.adm-check { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.table tr.is-bad td { background: color-mix(in srgb, var(--berry) 8%, transparent); }
+.adm-problems { margin: 0; padding-left: 16px; color: var(--berry); font-size: 13px; }
+.adm-warnings { margin: 0; padding-left: 16px; color: var(--gold); font-size: 13px; }
+.adm-ok { color: var(--sage); font-weight: 700; font-size: 13px; }
+.adm-fix { display: block; font-size: 12px; color: var(--gold); }
+.adm-spots { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.adm-spots li { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-s); }
+.adm-spots .miss { color: var(--berry); font-weight: 700; }

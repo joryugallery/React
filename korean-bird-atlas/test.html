@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>단위 테스트 · 한반도의 새</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <style>
+    body { font: 15px/1.6 var(--font); background: var(--paper); color: var(--ink); max-width: 900px; margin: 0 auto; padding: 32px 20px; }
+    h1 { font: 700 28px var(--font-serif); margin: 0 0 4px; }
+    #summary { font-weight: 800; font-size: 18px; margin: 12px 0 20px; }
+    .pass { color: var(--sage); } .fail { color: var(--berry); }
+    li { margin: 2px 0; } small { color: var(--ink-3); }
+  </style>
+</head>
+<body>
+  <h1>단위 테스트</h1>
+  <p>화면 없이 함수만 검사합니다. 브라우저로 열면 바로 실행됩니다.</p>
+  <p id="summary">실행 중…</p>
+  <ul id="out"></ul>
+  <!-- 훅 파일이 React를 import하므로 React도 불러 둔다 (화면은 그리지 않음) -->
+  <script src="vendor/react.production.min.js"></script>
+  <script type="module" src="js/tests.js"></script>
+</body>
+</html>

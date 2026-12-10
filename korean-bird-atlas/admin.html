@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데이터 관리 · 한반도의 새</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- 이 페이지는 React를 쓰지 않는다. jQuery로만 DOM을 다룬다 (React 앱과 분리된 관리 도구). -->
+  <header class="top">
+    <a class="brand" href="index.html">한반도의 새</a>
+    <span class="adm-title">데이터 관리 · 시트 검사 도구</span>
+  </header>
+
+  <main class="adm">
+    <section class="adm-card">
+      <h1>새 목록 데이터 검사</h1>
+      <p class="adm-help">구글 시트에서 내려받은 CSV나 시트 주소를 넣으면, 앱에 올리기 전에 빠진 값·잘못된 값을 찾아 줍니다.</p>
+      <div class="adm-load">
+        <button type="button" class="btn btn--solid" id="load-default">기본 CSV 불러오기</button>
+        <label class="btn" for="file">CSV 파일 선택</label>
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+        <form id="url-form" class="adm-url">
+          <input type="url" id="url" placeholder="구글 시트 CSV 주소 (output=csv)" aria-label="시트 CSV 주소">
+          <button type="submit" class="btn">주소로 불러오기</button>
+        </form>
+      </div>
+      <p id="status" class="adm-status" role="status"></p>
+    </section>
+
+    <section class="adm-card" id="summary" hidden>
+      <div class="adm-stats">
+        <div class="stat"><p class="stat__value" id="n-total">0</p><p class="stat__label">전체 줄</p></div>
+        <div class="stat"><p class="stat__value" id="n-ok">0</p><p class="stat__label">문제 없음</p></div>
+        <div class="stat"><p class="stat__value" id="n-bad">0</p><p class="stat__label">오류 (꼭 고칠 것)</p></div>
+        <div class="stat"><p class="stat__value" id="n-warn">0</p><p class="stat__label">주의 (고치면 좋음)</p></div>
+        <div class="stat"><p class="stat__value" id="n-fixed">0</p><p class="stat__label">관찰월 자동 수정 가능</p></div>
+      </div>
+      <div class="adm-tools">
+        <label class="search"><input type="search" id="q" placeholder="이름·id로 찾기" aria-label="이름이나 id로 찾기"></label>
+        <label class="adm-check"><input type="checkbox" id="only-bad"> 오류·수정 후보만</label>
+        <button type="button" class="btn" id="download" disabled>관찰월 고친 CSV 받기</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="table">
+          <thead><tr><th>id</th><th>이름</th><th>분류</th><th>관찰월</th><th>IUCN</th><th>사진</th><th>확인할 점</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="adm-card" id="spots-card" hidden>
+      <h2>탐조 명소 대표 종 검사</h2>
+      <p class="adm-help">명소의 대표 종 이름이 새 목록에 있는지 확인합니다. 없는 이름은 앱에서 카드로 표시되지 않습니다.</p>
+      <ul id="spot-list" class="adm-spots"></ul>
+    </section>
+  </main>
+
+  <script src="vendor/jquery.min.js"></script>
+  <!-- 검사 규칙은 앱과 같은 파일(js/lib)을 import해서 쓴다 -->
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

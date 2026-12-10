@@ -1,0 +1,16 @@
+/* 부품 견본 페이지 전용 */
+.gal { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 28px; }
+.gal__head h1 { font: 700 32px var(--font-serif); }
+.gal__head p { color: var(--ink-3); margin-top: 6px; }
+.gal__sec { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-l); padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.gal__sec > h2 { font-size: 20px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.gal__sec > h2 code { font-size: 13px; color: var(--accent); }
+.gal__sec > p { color: var(--ink-2); font-size: 14px; }
+.gal__where { font-size: 13px; color: var(--ink-3); }
+.gal__row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.gal__item { display: flex; flex-direction: column; gap: 8px; }
+.gal__item > code { font-size: 12px; color: var(--ink-3); background: var(--paper); padding: 2px 8px; border-radius: 6px; align-self: flex-start; }
+.gal__grid { width: 240px; }
+.gal__list { width: 420px; }
+.gal__wide { width: 100%; }
+.gal__toggle { margin-left: auto; }
