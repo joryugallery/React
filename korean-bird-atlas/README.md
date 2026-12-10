@@ -1,7 +1,19 @@
 # 한반도의 새 · Korean Bird Atlas (v2)
 
+> 웹프로그래밍활용 기말고사 과제 — React 컴포넌트 재사용 웹 도감
+
 한국에서 볼 수 있는 새 70종을 검색하고, 월별 관찰 시기와 탐조 명소를 보고, 관찰 기록을 남기는 웹 도감입니다.
 HTML · CSS · JavaScript · React · jQuery만 사용하고, 빌드 도구 없이 동작합니다.
+
+![도감 화면](docs/screenshot-list.jpg)
+
+![새 상세 창](docs/screenshot-detail.jpg)
+
+### React 재사용 방법
+- **props(variant)**: `BirdCard`(grid · list · compact), `Button`(solid · soft · ghost · icon)을 prop 하나로 바꿔 씀
+- **children**: 공통 `Modal` 하나로 새 상세 · 관찰 기록 · 비교함 · 설정 창 4종을 만듦
+- **커스텀 훅**: `useLocalStore`, `useResource`, `useBirds`, `useLayer`, `useFocusTrap`, `useHashRoute`, `useJournal`
+- **Context**: `AppContext` / `useApp()`으로 앱 전체 값을 화면에 전달
 
 ## 실행
 
